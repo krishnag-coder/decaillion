@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+*.log
+.DS_Store
+# generated Prisma client + local database (both rebuilt by `npm run setup`)
+src/generated/
+prisma/*.db
+prisma/*.db-*

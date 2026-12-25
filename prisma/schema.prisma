@@ -1,0 +1,184 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+/// Seeded from src/data. `plays` is the denominator for live rarity.
+model Prompt {
+  id      String   @id
+  cluster String
+  text    String
+  level   String
+  blitz   Boolean  @default(false)
+  plays   Int      @default(0)
+  answers Answer[]
+}
+
+model Answer {
+  id         Int     @id @default(autoincrement())
+  promptId   String
+  key        String
+  text       String
+  aliases    String  @default("[]")
+  definition String  @default("")
+  family     String?
+  weight     Float
+  count      Int     @default(0)
+  /// Accepted by a dynamic rule rather than listed in the dataset.
+  dynamic    Boolean @default(false)
+  prompt     Prompt  @relation(fields: [promptId], references: [id], onDelete: Cascade)
+
+  @@unique([promptId, key])
+}
+
+model Player {
+  id            String        @id
+  name          String        @default("")
+  xp            Int           @default(0)
+  dailyStreak   Int           @default(0)
+  bestStreak    Int           @default(0)
+  lastDailyDate String?
+  createdAt     DateTime      @default(now())
+  badges        PlayerBadge[]
+  sessions      GameSession[]
+}
+
+model PlayerBadge {
+  playerId   String
+  badgeId    String
+  unlockedAt DateTime @default(now())
+  player     Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, badgeId])
+}
+
+model GameSession {
+  id          String    @id @default(cuid())
+  playerId    String
+  mode        String
+  cluster     String?
+  track       String?
+  timed       Boolean   @default(true)
+  dailyDate   String?
+  /// `${playerId}:${date}`: one ranked daily per player per UTC day.
+  dailyKey    String?   @unique
+  status      String    @default("active")
+  score       Int       @default(0)
+  combo       Int       @default(0)
+  bestCombo   Int       @default(0)
+  xpEarned    Int       @default(0)
+  newBadges   String    @default("[]")
+  createdAt   DateTime  @default(now())
+  completedAt DateTime?
+  player      Player    @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  rounds      Round[]
+
+  @@index([mode, status])
+  @@index([dailyDate, status])
+  @@index([playerId])
+}
+
+model Round {
+  id         String      @id @default(cuid())
+  sessionId  String
+  index      Int
+  /// Prompt id, or a reverse-mode concept id.
+  subjectId  String
+  cluster    String
+  status     String      @default("pending")
+  startedAt  DateTime?
+  deadline   DateTime?
+  closedAt   DateTime?
+  attempts   Int         @default(0)
+  answerText String?
+  answerKey  String?
+  definition String?
+  tier       String?
+  share      Float?
+  points     Int         @default(0)
+  bonus      Int         @default(0)
+  session    GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  entries    Entry[]
+
+  @@unique([sessionId, index])
+}
+
+/// One locked-in answer in Boardroom Rapid-Fire.
+model Entry {
+  id         Int      @id @default(autoincrement())
+  roundId    String
+  key        String
+  text       String
+  family     String
+  tier       String
+  share      Float
+  base       Int
+  multiplier Float
+  points     Int
+  createdAt  DateTime @default(now())
+  round      Round    @relation(fields: [roundId], references: [id], onDelete: Cascade)
+
+  @@unique([roundId, key])
+}
+
+model Room {
+  id           String       @id @default(cuid())
+  code         String       @unique
+  /// online | projector | pass
+  kind         String
+  /// lobby | ready | answer | reveal | finished
+  phase        String       @default("lobby")
+  hostId       String
+  cluster      String?
+  seconds      Int          @default(20)
+  promptIds    String
+  roundIndex   Int          @default(0)
+  /// Seat whose turn it is (pass-and-play only).
+  turnSeat     Int?
+  phaseEndsAt  DateTime?
+  createdAt    DateTime     @default(now())
+  players      RoomPlayer[]
+  answers      RoomAnswer[]
+}
+
+model RoomPlayer {
+  id         String       @id @default(cuid())
+  roomId     String
+  /// Null for pass-and-play seats, which share the host's device.
+  playerId   String?
+  name       String
+  seat       Int
+  score      Int          @default(0)
+  lastSeenAt DateTime     @default(now())
+  room       Room         @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  answers    RoomAnswer[]
+
+  @@unique([roomId, playerId])
+  @@unique([roomId, seat])
+}
+
+model RoomAnswer {
+  id           Int        @id @default(autoincrement())
+  roomId       String
+  roundIndex   Int
+  roomPlayerId String
+  attempts     Int        @default(0)
+  /// False while the player still has attempts left.
+  locked       Boolean    @default(false)
+  key          String?
+  text         String?
+  definition   String?
+  tier         String     @default("MISS")
+  share        Float?
+  base         Int        @default(0)
+  points       Int        @default(0)
+  collided     Boolean    @default(false)
+  room         Room       @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  roomPlayer   RoomPlayer @relation(fields: [roomPlayerId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, roundIndex, roomPlayerId])
+}
