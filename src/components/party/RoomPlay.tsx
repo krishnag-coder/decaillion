@@ -32,7 +32,7 @@ export function RoomPlay({ room, endsAt, message, busy, onAnswer, onTurn }: {
         <span className="font-semibold">Round {room.roundIndex + 1} of {room.totalRounds}{turn && `, ${turn.name}'s turn`}</span>
         <ClusterTag cluster={room.prompt.cluster} />
       </div>
-      <h1 className={`display ${hosting ? "text-5xl sm:text-7xl lg:text-8xl" : "text-3xl sm:text-5xl"}`} data-testid="prompt" aria-live="polite">{room.prompt.text}</h1>
+      <h1 className={`display ${hosting ? "text-5xl sm:text-7xl" : "text-3xl sm:text-5xl"}`} data-testid="prompt" aria-live="polite">{room.prompt.text}</h1>
 
       <div className="mt-8">
         {hosting || locked ? (

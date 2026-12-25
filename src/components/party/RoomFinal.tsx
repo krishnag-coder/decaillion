@@ -3,12 +3,12 @@
 import { motion } from "framer-motion";
 import { Trophy } from "lucide-react";
 import type { RoomView } from "@/lib/dto";
-import { Button, ButtonLink } from "../ui/Button";
+import { Button } from "../ui/Button";
 import { placed, Standings } from "./Standings";
 
 const list = new Intl.ListFormat("en", { type: "conjunction" });
 
-export function RoomFinal({ room, busy, onRematch }: { room: RoomView; busy: boolean; onRematch: () => void }) {
+export function RoomFinal({ room, busy, onRematch, onLeave }: { room: RoomView; busy: boolean; onRematch: () => void; onLeave: () => void }) {
   const winners = placed(room.players).filter((player) => player.place === 1 && player.score > 0);
   return (
     <div className="grid gap-12 pt-6 lg:grid-cols-[1.6fr_1fr] lg:pt-14" data-testid="room-final">
@@ -21,7 +21,7 @@ export function RoomFinal({ room, busy, onRematch }: { room: RoomView; busy: boo
         </h1>
         <div className="mt-9 flex flex-wrap gap-3">
           {room.isHost && <Button disabled={busy} onClick={onRematch}>Rematch, new prompts</Button>}
-          <ButtonLink href="/party" look="quiet">Leave room</ButtonLink>
+          <Button look="quiet" disabled={busy} onClick={onLeave}>Leave room</Button>
         </div>
         {!room.isHost && <p className="mt-4 text-mist">Stay here if the host wants a rematch.</p>}
       </div>

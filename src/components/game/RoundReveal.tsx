@@ -38,7 +38,7 @@ export function RoundReveal({ sessionId, result, busy, onNext, review }: RoundRe
           <>
             <p>
               <strong>{round.answer}</strong>
-              {round.share !== null && <span className="text-mist">, given by about {formatShare(round.share)} of players</span>}
+              {round.share !== null && <span className="text-mist">, given by an estimated {formatShare(round.share)} of players</span>}
             </p>
             {round.definition && <p className="mt-1 text-base text-mist">{round.definition}</p>}
           </>

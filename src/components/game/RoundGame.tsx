@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Flame } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import type { Mode } from "@/lib/dto";
@@ -60,16 +60,14 @@ export function RoundGame({ mode, setup }: RoundGameProps) {
           </span>
         </div>
 
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.section
-            key={round.index} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -28 }}
-            transition={{ duration: 0.22 }} aria-live="polite"
-          >
+        {/* No exit animation: the clock is already running, so the new prompt must show at once. */}
+        <div aria-live="polite">
+          <motion.section key={round.index} initial={{ y: 28 }} animate={{ y: 0 }} transition={{ duration: 0.22 }}>
             {isReverse && <p className="mb-2 text-mist">Write a prompt where this would be a rare answer:</p>}
             <h1 className="display text-3xl sm:text-5xl" data-testid="prompt">{round.text}</h1>
             {isReverse && <p className="mt-3 max-w-prose text-mist">{round.definition}</p>}
           </motion.section>
-        </AnimatePresence>
+        </div>
 
         <div className="mt-8">
           {error && <div className="mb-6"><Notice message={error.text} onRetry={error.retry} /></div>}

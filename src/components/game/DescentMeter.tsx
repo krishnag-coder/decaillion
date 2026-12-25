@@ -43,10 +43,10 @@ export function DescentMeter({ score, className = "" }: { score: number; classNa
       </div>
 
       {/* Desktop */}
-      <div className="hidden h-full flex-col lg:flex">
+      <div className="hidden h-[min(38rem,calc(100dvh-8rem))] flex-col lg:sticky lg:top-8 lg:flex">
         <p className="numeral text-5xl">{score}</p>
         <p className="mt-1 text-sm text-mist">{label}</p>
-        <div className="relative mt-8 mb-3 min-h-96 flex-1">
+        <div className="relative mt-8 mb-3 flex-1">
           <div className="absolute inset-y-0 left-3 w-1.5 rounded-full bg-ridge">
             <motion.div
               className="w-full rounded-full bg-linear-to-b from-royal to-cyan" initial={false}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef } from "react";
 import { sound } from "@/lib/sound";
 import { ButtonLink } from "../ui/Button";
@@ -13,6 +14,7 @@ import { useRoom } from "./useRoom";
 
 export function Room({ code, lan }: { code: string; lan: string | null }) {
   const { room, endsAt, error, message, busy, act, join } = useRoom(code);
+  const router = useRouter();
   const phase = room ? `${room.phase}:${room.roundIndex}` : null;
   const lastPhase = useRef(phase);
   const answer = useCallback((text: string, giveUp: boolean) => void act({ type: "answer", text, giveUp }), [act]);
@@ -48,7 +50,7 @@ export function Room({ code, lan }: { code: string; lan: string | null }) {
         <RoomPlay room={room} endsAt={endsAt} message={message} busy={busy} onAnswer={answer} onTurn={() => void act({ type: "turn" })} />
       )}
       {room.phase === "reveal" && <RoomReveal room={room} busy={busy} onNext={() => void act({ type: "next" })} />}
-      {room.phase === "finished" && <RoomFinal room={room} busy={busy} onRematch={() => void act({ type: "rematch" })} />}
+      {room.phase === "finished" && <RoomFinal room={room} busy={busy} onRematch={() => void act({ type: "rematch" })} onLeave={() => void act({ type: "leave" }).then(() => router.push("/party"))} />}
     </>
   );
 }

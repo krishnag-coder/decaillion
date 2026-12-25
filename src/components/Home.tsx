@@ -63,7 +63,7 @@ export function Home() {
           <Leaderboard />
         </div>
       </div>
-      <DescentMeter score={daily?.score ?? 0} className="hidden lg:sticky lg:top-10 lg:block lg:h-[38rem]" />
+      <DescentMeter score={daily?.score ?? 0} className="hidden lg:block" />
     </div>
   );
 }
@@ -72,7 +72,7 @@ function Tiers() {
   return (
     <section>
       <h2 className="text-xl font-bold">What an answer is worth</h2>
-      <p className="mt-1 text-sm text-mist">Set by the share of players who give it. Shares move as people play.</p>
+      <p className="mt-1 text-sm text-mist">Set by the share of players who give it. Shares start as our estimates and shift with every real answer.</p>
       <ul className="mt-4 space-y-2.5">
         {TIER_IDS.filter((id) => id !== "MISS").map((id) => (
           <li key={id} className="flex items-center gap-3">

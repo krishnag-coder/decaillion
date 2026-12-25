@@ -9,8 +9,8 @@ export function RankBar({ before, after }: { before: number; after: number }) {
   const from = old.level === rank.level ? old.progress : 0;
   return (
     <div>
-      <div className="flex items-baseline justify-between gap-4">
-        <span className="font-bold">{rank.label}{rank.level > old.level && <span className="ml-2 text-gold">Rank up!</span>}</span>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <span className="font-bold">{rank.label}{rank.level > old.level && <span className="ml-2 whitespace-nowrap text-gold">Rank up!</span>}</span>
         <span className="text-sm text-mist">{rank.next ? `${rank.next.at - after} XP to ${rank.next.label}` : "Top rank"}</span>
       </div>
       <div className="mt-2 h-2 overflow-hidden rounded-full bg-ridge">

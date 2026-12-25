@@ -59,7 +59,7 @@ export function Scorecard({ card, open, onClose }: { card: Card; open: boolean; 
             <div className="max-w-60">
               <p><span className="numeral text-3xl">Top {100 - card.percentile.value}%</span></p>
               <p className="text-sm text-[#c4d6ec]">
-                Percentile {card.percentile.value}. Blends an expected score curve with {card.percentile.realScores} real{" "}
+                Percentile {card.percentile.value}. Blends an expected score curve with {card.percentile.realScores} other real{" "}
                 {card.percentile.realScores === 1 ? "game" : "games"} on this server.
               </p>
             </div>

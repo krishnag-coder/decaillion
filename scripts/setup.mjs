@@ -57,7 +57,7 @@ if (needsClient || needsDb || needsSeed) {
   const prisma = "node_modules/prisma/build/index.js";
   if (needsClient) run("Generating database client", prisma, "generate");
   if (needsDb) run("Applying migrations", prisma, "migrate", "deploy");
-  if (needsSeed) run("Seeding prompts and answers", "node_modules/tsx/dist/cli.mjs", "prisma/seed.ts", "prisma/seedDatabase.ts");
+  if (needsSeed) run("Seeding prompts and answers", "node_modules/tsx/dist/cli.mjs", "prisma/seed.ts");
   fs.writeFileSync(stampFile, JSON.stringify(inputs, null, 2));
   console.log("  Ready\n");
 }
