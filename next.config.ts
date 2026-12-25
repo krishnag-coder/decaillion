@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Project guidance lives in CLAUDE.md; do not generate AGENTS.md.
   agentRules: false,
+  experimental: { agentUpgrade: false },
 };
 
 export default nextConfig;
