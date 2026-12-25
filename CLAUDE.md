@@ -74,6 +74,6 @@ Fan-made study tool. Not affiliated with or endorsed by DECA Inc.; do not use DE
 
 - [x] M1 Foundation: config, schema, zero-setup bootstrap
 - [x] M2 Dataset (80+ prompts) and validation engine, with tests
-- [ ] M3 Server: rarity, sessions, rooms, progression
+- [x] M3 Server: rarity, sessions, rooms, progression
 - [ ] M4 UI: design system, sound, all six modes, scorecard
 - [ ] M5 Verification: build, unit tests, browser run of every mode

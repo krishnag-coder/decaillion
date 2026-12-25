@@ -1,5 +1,6 @@
-export const CLUSTER_IDS = ["MK", "FN", "HT", "BM", "EN", "PFL", "DECA"] as const;
-export type Cluster = (typeof CLUSTER_IDS)[number];
+import { CLUSTER_IDS, type Cluster } from "@/lib/clusters";
+
+export { CLUSTER_IDS, type Cluster };
 
 /** core = high school exam level; advanced = collegiate-level depth. */
 export type Level = "core" | "advanced";
