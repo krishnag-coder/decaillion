@@ -53,8 +53,8 @@ export async function rankedAnswers(promptId: string): Promise<AnswerExample[]> 
 }
 
 /** One textbook answer and one rare one, to show after a round closes. */
-export async function examplesFor(promptId: string, exclude: string | null) {
+export async function examplesFor(promptId: string, exclude: string | null, turn = Math.floor(Math.random() * 5)) {
   const ranked = (await rankedAnswers(promptId)).filter((answer) => answer.text !== exclude);
   const rarest = ranked.slice(-5);
-  return { common: ranked[0] ?? null, rare: rarest[Math.floor(Math.random() * rarest.length)] ?? null };
+  return { common: ranked[0] ?? null, rare: rarest[turn % rarest.length] ?? null };
 }

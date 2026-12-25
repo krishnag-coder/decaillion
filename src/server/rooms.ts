@@ -319,6 +319,6 @@ export async function viewRoom(player: Player, code: string): Promise<RoomView> 
           playerId: a.roomPlayerId, text: a.text, tier: a.tier as TierId, share: a.share, base: a.base, points: a.points, collided: a.collided,
         }))
       : [],
-    examples: room.phase === "reveal" && prompt ? await examplesFor(prompt.id, null) : null,
+    examples: room.phase === "reveal" && prompt ? await examplesFor(prompt.id, null, room.createdAt.getTime() + room.roundIndex) : null,
   };
 }

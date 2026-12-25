@@ -37,7 +37,7 @@ function run(label, script, ...args) {
 
 const inputs = {
   schema: hashOf("prisma/schema.prisma", "prisma/migrations", "node_modules/prisma/package.json"),
-  data: hashOf("src/data", "src/lib/text.ts", "prisma/seed.ts"),
+  data: hashOf("src/data", "src/lib/text.ts", "prisma/seed.ts", "prisma/seedDatabase.ts"),
   db: url,
 };
 let previous = {};
@@ -57,7 +57,7 @@ if (needsClient || needsDb || needsSeed) {
   const prisma = "node_modules/prisma/build/index.js";
   if (needsClient) run("Generating database client", prisma, "generate");
   if (needsDb) run("Applying migrations", prisma, "migrate", "deploy");
-  if (needsSeed) run("Seeding prompts and answers", "node_modules/tsx/dist/cli.mjs", "prisma/seed.ts");
+  if (needsSeed) run("Seeding prompts and answers", "node_modules/tsx/dist/cli.mjs", "prisma/seed.ts", "prisma/seedDatabase.ts");
   fs.writeFileSync(stampFile, JSON.stringify(inputs, null, 2));
   console.log("  Ready\n");
 }

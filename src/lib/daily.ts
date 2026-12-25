@@ -5,6 +5,9 @@ export const utcDate = (at: Date = new Date()): string => at.toISOString().slice
 
 export const dayNumber = (date: string): number => Math.floor(Date.parse(`${date}T00:00:00Z`) / 86_400_000);
 
+/** Puzzle number shown to players. Day 1 is 2026-12-24. */
+export const dailyNumber = (date: string): number => dayNumber(date) - dayNumber("2026-12-23");
+
 export function previousDate(date: string): string {
   return utcDate(new Date(Date.parse(`${date}T00:00:00Z`) - 86_400_000));
 }
