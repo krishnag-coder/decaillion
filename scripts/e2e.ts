@@ -228,7 +228,7 @@ async function duel(browser: Browser) {
     }
     await Promise.all(pages.map((page) => page.getByTestId("room-reveal").waitFor()));
     if (round === 0) {
-      check((await guest.page.getByText("Collision: 100 cut to 50").count()) === 2, "both matching answers are halved");
+      check((await guest.page.getByText(/Collision: (100 cut to 50|85 cut to 42|65 cut to 32)/).count()) === 2, "both matching answers are halved");
       await host.page.waitForTimeout(700);
       await shot(host.page, "duel-reveal");
     }

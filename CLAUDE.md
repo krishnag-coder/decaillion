@@ -12,7 +12,7 @@ Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind 4, Framer Motio
 | `npm test` | Vitest: dataset contract, validator, scoring, clue judge, daily seed |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run setup -- --force` | Re-run setup even if the stamp matches |
-| `npm run e2e` | Drives every mode in a real browser against a running server (`BASE_URL`, default :3000) |
+| `npm run e2e` | Plays every mode in a real browser against a running server (`BASE_URL`, default :3000; `ONLY=daily,duel` for a subset). Uses the server's database, so point the server at a scratch `DATABASE_URL` |
 
 No `.env` is needed. `DATABASE_URL` overrides the default `file:./prisma/dev.db`.
 
@@ -75,5 +75,5 @@ Fan-made study tool. Not affiliated with or endorsed by DECA Inc.; do not use DE
 - [x] M1 Foundation: config, schema, zero-setup bootstrap
 - [x] M2 Dataset (80+ prompts) and validation engine, with tests
 - [x] M3 Server: rarity, sessions, rooms, progression
-- [ ] M4 UI: design system, sound, all six modes, scorecard
-- [ ] M5 Verification: build, unit tests, browser run of every mode
+- [x] M4 UI: design system, sound, all six modes, scorecard
+- [x] M5 Verification: build, unit tests, browser run of every mode

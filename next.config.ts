@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: lanHosts,
   serverExternalPackages: ["better-sqlite3", "@prisma/adapter-better-sqlite3"],
   reactStrictMode: true,
+  // Project guidance lives in CLAUDE.md; do not generate AGENTS.md.
+  agentRules: false,
 };
 
 export default nextConfig;
